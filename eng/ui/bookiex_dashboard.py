@@ -218,6 +218,8 @@ BRIDGE_SLATE_WARNING = (
 )
 BRIDGE_SLATE_COLUMNS = [
     "game_date",
+    "away_score",
+    "home_score",
     "commence_time",
     "display_matchup",
     "away_team",
@@ -558,10 +560,16 @@ def _render_bridge_slate_page() -> None:
     is_model_output = bool(payload.get("is_model_output"))
     is_roi_output = bool(payload.get("is_roi_output"))
     games = payload.get("games") or []
-    record_count = int(payload.get("record_count") or len(games))
+    if league == "NHL" and games:
+        days = sorted({g["game_date"] for g in games if g.get("game_date")}, reverse=True)
+        if days:
+            today = datetime.now(ZoneInfo("America/Chicago")).date().isoformat()
+            day = st.selectbox("Select Date", days, index=days.index(today) if today in days else 0)
+            games = [g for g in games if g.get("game_date") == day]
+            st.caption(f"Schedule updated {payload.get('generated_at_utc', '')}")
 
     c1, c2, c3, c4 = st.columns(4)
-    c1.metric("Slate Games", record_count)
+    c1.metric("Slate Games", len(games))
     c2.metric("Model Output", "No" if not is_model_output else "Yes")
     c3.metric("ROI Output", "No" if not is_roi_output else "Yes")
     c4.metric("Current Bankroll", f"${current_bankroll_bridge:,}")
@@ -570,7 +578,7 @@ def _render_bridge_slate_page() -> None:
     for game in games:
         if not isinstance(game, dict):
             continue
-        rows.append({column: game.get(column, "") for column in BRIDGE_SLATE_COLUMNS})
+        rows.append({column: game.get(column) for column in BRIDGE_SLATE_COLUMNS})
 
     if not rows:
         st.warning(f"Bridge slate loaded, but no game records were present in `{bridge_path.resolve()}`.")
@@ -1659,7 +1667,7 @@ def format_odds_snapshot_cst(odds_snapshot_utc: str) -> str:
     try:
         dt_utc = datetime.fromisoformat(odds_snapshot_utc)
         dt_cst = dt_utc.astimezone(ZoneInfo("America/Chicago"))
-        return dt_cst.strftime("%Y-%m-%d %I:%M:%S %p CST")
+        return dt_cst.strftime("%Y-%m-%d %I:%M:%S %p %Z")
     except Exception:
         return "N/A"
 
@@ -2265,12 +2273,14 @@ _today_central = datetime.now(ZoneInfo("America/Chicago")).date().isoformat()
 _default_date_index = 0
 if _today_central in date_map:
     _default_date_index = _date_options.index(_today_central)
+elif league in ("NFL", "NCAAF") and _date_options[0] > _today_central:
+    _default_date_index = _date_options.index(min(d for d in _date_options if d > _today_central))
 
 selected_date = st.selectbox(
     "Select Date",
     _date_options,
     index=_default_date_index,
-    help="Defaults to **today (US Central)** when a daily file exists for that date; otherwise the latest available slate.",
+    help="Defaults to today (US Central), then the next football date if applicable, then the latest available date.",
 )
 
 file_path = date_map[selected_date]
@@ -4214,16 +4224,27 @@ if not games:
     st.warning("No games available.")
     st.stop()
 
-odds_snapshot_last_utc = None
+_snapshots = []
 for g in games:
-    market_state = g.get("market_state", {})
-    odds_snapshot_last_utc = market_state.get("odds_snapshot_last_utc")
-    if odds_snapshot_last_utc:
-        break
+    stamp = (g.get("market_state") or {}).get("odds_snapshot_last_utc")
+    if stamp:
+        try:
+            _snapshots.append(datetime.fromisoformat(str(stamp).replace("Z", "+00:00")).timestamp())
+        except (ValueError, OverflowError, OSError):
+            pass
+odds_snapshot_last_utc = datetime.fromtimestamp(max(_snapshots), timezone.utc).isoformat() if _snapshots else None
 
 last_odds_update_cst = format_odds_snapshot_cst(odds_snapshot_last_utc)
 
 st.markdown(f"**Last Odds Update:** {last_odds_update_cst}")
+if data.get("build_timestamp_utc"):
+    st.caption(f"Dashboard built {format_odds_snapshot_cst(data['build_timestamp_utc'])}")
+_finals = [g for g in games if g.get("status_state") == "post" and g.get("away_points") is not None and g.get("home_points") is not None]
+if _finals:
+    with st.expander(f"Final scores ({len(_finals)})", expanded=len(_finals) <= 3):
+        for game in _finals:
+            teams = game.get("identity") or {}
+            st.write(f"{teams.get('away_team')} {game['away_points']} @ {teams.get('home_team')} {game['home_points']}")
 
 # Agent overlay vs selected slate: match / missing / stale (read-only status)
 if _overlay_status == "match":
@@ -4653,8 +4674,7 @@ for g in games:
         _sl_disp = spread_line if spread_line is not None else "—"
         _tl_disp = total_line if total_line is not None else "—"
         st.write(f"Market: {_sl_disp} | Total {_tl_disp}")
-        # Final box score: NCAAM post games only (same as zzz_0322-01-bookiex_dashboard.py).
-        if league == "NCAAM" and str(g.get("status_state") or "").strip().lower() == "post":
+        if str(g.get("status_state") or "").strip().lower() == "post":
             away_points = g.get("away_points")
             home_points = g.get("home_points")
             actual_total = g.get("actual_total")

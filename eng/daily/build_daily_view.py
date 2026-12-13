@@ -325,6 +325,12 @@ def build_daily_view():
 
     today_games = sorted(today_games, key=lambda x: x["game_id"])
 
+    # Only the schedule can distinguish a final score from a live score.
+    from utils.io_helpers import load_schedule_raw
+    try:
+        schedule = {row["game_id"]: row for row in load_schedule_raw("nba")}
+    except FileNotFoundError:
+        schedule = {}
     structured_games = []
 
     # --------------------------------------------------------
@@ -382,7 +388,16 @@ def build_daily_view():
             cst_day = tipoff_cst[:10]
             utc_rollover_flag = utc_day != cst_day
 
+        result = schedule.get(g["game_id"], {})
+        scores = {}
+        if str(result.get("status")) == "3" or result.get("status_name") == "STATUS_FINAL":
+            away = result.get("away_team_score")
+            home = result.get("home_team_score")
+            if away not in (None, "") and home not in (None, ""):
+                scores = dict(status_state="post", away_points=int(away), home_points=int(home),
+                              actual_total=int(away) + int(home))
         structured_games.append({
+            **scores,
 
             # ------------------------------------------------
             # IDENTITY
