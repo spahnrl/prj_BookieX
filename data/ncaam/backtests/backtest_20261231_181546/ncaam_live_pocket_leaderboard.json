@@ -1,0 +1,2783 @@
+{
+  "generated_at_utc": "2026-12-31T18:16:06.285612+00:00",
+  "league": "ncaam",
+  "source_backtest_dir": "backtest_20261231_181546",
+  "source_live_pocket_artifact": "ncaam_live_game_pocket_view.json",
+  "source_daily_view_path": "C:\\Users\\Rick_DellXPS\\OneDrive\\Dev\\Python\\prj_BookieX\\data\\ncaam\\daily\\daily_view_ncaam_2027-01-01_v1.json",
+  "slate_date": "2027-01-01",
+  "game_count": 15,
+  "scoring": {
+    "single_model": "leaderboard_score = 1000 * state_rank + 10*spread_hot + 4*spread_warm - 2*spread_cold + min(abs_edge, 20); state_rank hot=3 warm=2 cold=1 insufficient=0. Uses per_model pocket state and game-level spread_pocket_alignment only (no per-game ROI).",
+    "combo": "leaderboard_score = 10000 * roi + 3 * graded_games + combo_state_weight; combo_state_weight hot=400 warm=150 cold=0 insufficient=0; roi from historical combo pocket.",
+    "cluster": "cluster_score = 3*hot + 1*warm - 0.5*cold - 0.25*insufficient on spread or total alignment counts.",
+    "cold_warnings": "warning_score = 5*cold + 2*insufficient - 3*hot - 1*warm on spread alignment (higher = more caution).",
+    "pass_candidates": "Games with spread cluster_score <= 0 and (no best_pair_spread or best_pair_spread.roi < 0)."
+  },
+  "best_single_model_spread": [
+    {
+      "game_id": "ncaam_401924865",
+      "matchup": "Saint Peter's @ Quinnipiac",
+      "market": "spread",
+      "model": "ncaam_momentum5_model",
+      "edge_bucket": "8+",
+      "abs_edge": 13.2,
+      "pocket_state": "warm",
+      "spread_pick": "Saint Peter's",
+      "total_pick": null,
+      "roi": null,
+      "win_rate": null,
+      "graded_games": null,
+      "state_signature": null,
+      "spread_pocket_alignment": {
+        "hot": 0,
+        "warm": 3,
+        "cold": 0,
+        "insufficient": 0
+      },
+      "total_pocket_alignment": {
+        "hot": 0,
+        "warm": 1,
+        "cold": 2,
+        "insufficient": 0
+      },
+      "leaderboard_score": 2025.2,
+      "reason": "ncaam_momentum5_model spread pocket state=warm (bucket 8+); slate spread alignment H/W/C/I=0/3/0/0.",
+      "rank": 1
+    },
+    {
+      "game_id": "ncaam_401921197",
+      "matchup": "Iona @ Siena",
+      "market": "spread",
+      "model": "ncaam_avg_score_model",
+      "edge_bucket": "6-8",
+      "abs_edge": 6.8109,
+      "pocket_state": "warm",
+      "spread_pick": "Iona",
+      "total_pick": null,
+      "roi": null,
+      "win_rate": null,
+      "graded_games": null,
+      "state_signature": null,
+      "spread_pocket_alignment": {
+        "hot": 0,
+        "warm": 3,
+        "cold": 0,
+        "insufficient": 0
+      },
+      "total_pocket_alignment": {
+        "hot": 1,
+        "warm": 2,
+        "cold": 0,
+        "insufficient": 0
+      },
+      "leaderboard_score": 2018.8109,
+      "reason": "ncaam_avg_score_model spread pocket state=warm (bucket 6-8); slate spread alignment H/W/C/I=0/3/0/0.",
+      "rank": 2
+    },
+    {
+      "game_id": "ncaam_401921197",
+      "matchup": "Iona @ Siena",
+      "market": "spread",
+      "model": "ncaam_market_pressure_model",
+      "edge_bucket": "6-8",
+      "abs_edge": 6.8109,
+      "pocket_state": "warm",
+      "spread_pick": "Iona",
+      "total_pick": null,
+      "roi": null,
+      "win_rate": null,
+      "graded_games": null,
+      "state_signature": null,
+      "spread_pocket_alignment": {
+        "hot": 0,
+        "warm": 3,
+        "cold": 0,
+        "insufficient": 0
+      },
+      "total_pocket_alignment": {
+        "hot": 1,
+        "warm": 2,
+        "cold": 0,
+        "insufficient": 0
+      },
+      "leaderboard_score": 2018.8109,
+      "reason": "ncaam_market_pressure_model spread pocket state=warm (bucket 6-8); slate spread alignment H/W/C/I=0/3/0/0.",
+      "rank": 3
+    },
+    {
+      "game_id": "ncaam_401921197",
+      "matchup": "Iona @ Siena",
+      "market": "spread",
+      "model": "ncaam_momentum5_model",
+      "edge_bucket": "4-6",
+      "abs_edge": 5.6,
+      "pocket_state": "warm",
+      "spread_pick": "Iona",
+      "total_pick": null,
+      "roi": null,
+      "win_rate": null,
+      "graded_games": null,
+      "state_signature": null,
+      "spread_pocket_alignment": {
+        "hot": 0,
+        "warm": 3,
+        "cold": 0,
+        "insufficient": 0
+      },
+      "total_pocket_alignment": {
+        "hot": 1,
+        "warm": 2,
+        "cold": 0,
+        "insufficient": 0
+      },
+      "leaderboard_score": 2017.6,
+      "reason": "ncaam_momentum5_model spread pocket state=warm (bucket 4-6); slate spread alignment H/W/C/I=0/3/0/0.",
+      "rank": 4
+    },
+    {
+      "game_id": "ncaam_401924865",
+      "matchup": "Saint Peter's @ Quinnipiac",
+      "market": "spread",
+      "model": "ncaam_avg_score_model",
+      "edge_bucket": "2-4",
+      "abs_edge": 3.8839,
+      "pocket_state": "warm",
+      "spread_pick": "Saint Peter's",
+      "total_pick": null,
+      "roi": null,
+      "win_rate": null,
+      "graded_games": null,
+      "state_signature": null,
+      "spread_pocket_alignment": {
+        "hot": 0,
+        "warm": 3,
+        "cold": 0,
+        "insufficient": 0
+      },
+      "total_pocket_alignment": {
+        "hot": 0,
+        "warm": 1,
+        "cold": 2,
+        "insufficient": 0
+      },
+      "leaderboard_score": 2015.8839,
+      "reason": "ncaam_avg_score_model spread pocket state=warm (bucket 2-4); slate spread alignment H/W/C/I=0/3/0/0.",
+      "rank": 5
+    },
+    {
+      "game_id": "ncaam_401924865",
+      "matchup": "Saint Peter's @ Quinnipiac",
+      "market": "spread",
+      "model": "ncaam_market_pressure_model",
+      "edge_bucket": "2-4",
+      "abs_edge": 3.8839,
+      "pocket_state": "warm",
+      "spread_pick": "Saint Peter's",
+      "total_pick": null,
+      "roi": null,
+      "win_rate": null,
+      "graded_games": null,
+      "state_signature": null,
+      "spread_pocket_alignment": {
+        "hot": 0,
+        "warm": 3,
+        "cold": 0,
+        "insufficient": 0
+      },
+      "total_pocket_alignment": {
+        "hot": 0,
+        "warm": 1,
+        "cold": 2,
+        "insufficient": 0
+      },
+      "leaderboard_score": 2015.8839,
+      "reason": "ncaam_market_pressure_model spread pocket state=warm (bucket 2-4); slate spread alignment H/W/C/I=0/3/0/0.",
+      "rank": 6
+    },
+    {
+      "game_id": "ncaam_401924849",
+      "matchup": "Niagara @ Sacred Heart",
+      "market": "spread",
+      "model": "ncaam_momentum5_model",
+      "edge_bucket": "8+",
+      "abs_edge": 11.5,
+      "pocket_state": "warm",
+      "spread_pick": "Niagara",
+      "total_pick": null,
+      "roi": null,
+      "win_rate": null,
+      "graded_games": null,
+      "state_signature": null,
+      "spread_pocket_alignment": {
+        "hot": 0,
+        "warm": 1,
+        "cold": 2,
+        "insufficient": 0
+      },
+      "total_pocket_alignment": {
+        "hot": 0,
+        "warm": 2,
+        "cold": 1,
+        "insufficient": 0
+      },
+      "leaderboard_score": 2011.5,
+      "reason": "ncaam_momentum5_model spread pocket state=warm (bucket 8+); slate spread alignment H/W/C/I=0/1/2/0.",
+      "rank": 7
+    },
+    {
+      "game_id": "ncaam_401924783",
+      "matchup": "Merrimack @ Manhattan",
+      "market": "spread",
+      "model": "ncaam_momentum5_model",
+      "edge_bucket": "4-6",
+      "abs_edge": 5.3,
+      "pocket_state": "warm",
+      "spread_pick": "Manhattan",
+      "total_pick": null,
+      "roi": null,
+      "win_rate": null,
+      "graded_games": null,
+      "state_signature": null,
+      "spread_pocket_alignment": {
+        "hot": 0,
+        "warm": 1,
+        "cold": 2,
+        "insufficient": 0
+      },
+      "total_pocket_alignment": {
+        "hot": 0,
+        "warm": 1,
+        "cold": 2,
+        "insufficient": 0
+      },
+      "leaderboard_score": 2005.3,
+      "reason": "ncaam_momentum5_model spread pocket state=warm (bucket 4-6); slate spread alignment H/W/C/I=0/1/2/0.",
+      "rank": 8
+    },
+    {
+      "game_id": "ncaam_401924768",
+      "matchup": "Fairfield @ Rider",
+      "market": "spread",
+      "model": "ncaam_momentum5_model",
+      "edge_bucket": "4-6",
+      "abs_edge": 4.5,
+      "pocket_state": "warm",
+      "spread_pick": "Rider",
+      "total_pick": null,
+      "roi": null,
+      "win_rate": null,
+      "graded_games": null,
+      "state_signature": null,
+      "spread_pocket_alignment": {
+        "hot": 0,
+        "warm": 1,
+        "cold": 2,
+        "insufficient": 0
+      },
+      "total_pocket_alignment": {
+        "hot": 0,
+        "warm": 1,
+        "cold": 2,
+        "insufficient": 0
+      },
+      "leaderboard_score": 2004.5,
+      "reason": "ncaam_momentum5_model spread pocket state=warm (bucket 4-6); slate spread alignment H/W/C/I=0/1/2/0.",
+      "rank": 9
+    },
+    {
+      "game_id": "ncaam_401924768",
+      "matchup": "Fairfield @ Rider",
+      "market": "spread",
+      "model": "ncaam_avg_score_model",
+      "edge_bucket": "1-2",
+      "abs_edge": 1.8379,
+      "pocket_state": "cold",
+      "spread_pick": "Rider",
+      "total_pick": null,
+      "roi": null,
+      "win_rate": null,
+      "graded_games": null,
+      "state_signature": null,
+      "spread_pocket_alignment": {
+        "hot": 0,
+        "warm": 1,
+        "cold": 2,
+        "insufficient": 0
+      },
+      "total_pocket_alignment": {
+        "hot": 0,
+        "warm": 1,
+        "cold": 2,
+        "insufficient": 0
+      },
+      "leaderboard_score": 1001.8379,
+      "reason": "ncaam_avg_score_model spread pocket state=cold (bucket 1-2); slate spread alignment H/W/C/I=0/1/2/0.",
+      "rank": 10
+    },
+    {
+      "game_id": "ncaam_401924768",
+      "matchup": "Fairfield @ Rider",
+      "market": "spread",
+      "model": "ncaam_market_pressure_model",
+      "edge_bucket": "1-2",
+      "abs_edge": 1.8379,
+      "pocket_state": "cold",
+      "spread_pick": "Rider",
+      "total_pick": null,
+      "roi": null,
+      "win_rate": null,
+      "graded_games": null,
+      "state_signature": null,
+      "spread_pocket_alignment": {
+        "hot": 0,
+        "warm": 1,
+        "cold": 2,
+        "insufficient": 0
+      },
+      "total_pocket_alignment": {
+        "hot": 0,
+        "warm": 1,
+        "cold": 2,
+        "insufficient": 0
+      },
+      "leaderboard_score": 1001.8379,
+      "reason": "ncaam_market_pressure_model spread pocket state=cold (bucket 1-2); slate spread alignment H/W/C/I=0/1/2/0.",
+      "rank": 11
+    },
+    {
+      "game_id": "ncaam_401924849",
+      "matchup": "Niagara @ Sacred Heart",
+      "market": "spread",
+      "model": "ncaam_avg_score_model",
+      "edge_bucket": "1-2",
+      "abs_edge": 1.4073,
+      "pocket_state": "cold",
+      "spread_pick": "Niagara",
+      "total_pick": null,
+      "roi": null,
+      "win_rate": null,
+      "graded_games": null,
+      "state_signature": null,
+      "spread_pocket_alignment": {
+        "hot": 0,
+        "warm": 1,
+        "cold": 2,
+        "insufficient": 0
+      },
+      "total_pocket_alignment": {
+        "hot": 0,
+        "warm": 2,
+        "cold": 1,
+        "insufficient": 0
+      },
+      "leaderboard_score": 1001.4073,
+      "reason": "ncaam_avg_score_model spread pocket state=cold (bucket 1-2); slate spread alignment H/W/C/I=0/1/2/0.",
+      "rank": 12
+    },
+    {
+      "game_id": "ncaam_401924849",
+      "matchup": "Niagara @ Sacred Heart",
+      "market": "spread",
+      "model": "ncaam_market_pressure_model",
+      "edge_bucket": "1-2",
+      "abs_edge": 1.4073,
+      "pocket_state": "cold",
+      "spread_pick": "Niagara",
+      "total_pick": null,
+      "roi": null,
+      "win_rate": null,
+      "graded_games": null,
+      "state_signature": null,
+      "spread_pocket_alignment": {
+        "hot": 0,
+        "warm": 1,
+        "cold": 2,
+        "insufficient": 0
+      },
+      "total_pocket_alignment": {
+        "hot": 0,
+        "warm": 2,
+        "cold": 1,
+        "insufficient": 0
+      },
+      "leaderboard_score": 1001.4073,
+      "reason": "ncaam_market_pressure_model spread pocket state=cold (bucket 1-2); slate spread alignment H/W/C/I=0/1/2/0.",
+      "rank": 13
+    },
+    {
+      "game_id": "ncaam_401924783",
+      "matchup": "Merrimack @ Manhattan",
+      "market": "spread",
+      "model": "ncaam_avg_score_model",
+      "edge_bucket": "0-1",
+      "abs_edge": 0.5079,
+      "pocket_state": "cold",
+      "spread_pick": "Manhattan",
+      "total_pick": null,
+      "roi": null,
+      "win_rate": null,
+      "graded_games": null,
+      "state_signature": null,
+      "spread_pocket_alignment": {
+        "hot": 0,
+        "warm": 1,
+        "cold": 2,
+        "insufficient": 0
+      },
+      "total_pocket_alignment": {
+        "hot": 0,
+        "warm": 1,
+        "cold": 2,
+        "insufficient": 0
+      },
+      "leaderboard_score": 1000.5079,
+      "reason": "ncaam_avg_score_model spread pocket state=cold (bucket 0-1); slate spread alignment H/W/C/I=0/1/2/0.",
+      "rank": 14
+    },
+    {
+      "game_id": "ncaam_401924783",
+      "matchup": "Merrimack @ Manhattan",
+      "market": "spread",
+      "model": "ncaam_market_pressure_model",
+      "edge_bucket": "0-1",
+      "abs_edge": 0.5079,
+      "pocket_state": "cold",
+      "spread_pick": "Manhattan",
+      "total_pick": null,
+      "roi": null,
+      "win_rate": null,
+      "graded_games": null,
+      "state_signature": null,
+      "spread_pocket_alignment": {
+        "hot": 0,
+        "warm": 1,
+        "cold": 2,
+        "insufficient": 0
+      },
+      "total_pocket_alignment": {
+        "hot": 0,
+        "warm": 1,
+        "cold": 2,
+        "insufficient": 0
+      },
+      "leaderboard_score": 1000.5079,
+      "reason": "ncaam_market_pressure_model spread pocket state=cold (bucket 0-1); slate spread alignment H/W/C/I=0/1/2/0.",
+      "rank": 15
+    },
+    {
+      "game_id": "ncaam_401922527",
+      "matchup": "UIC @ Belmont",
+      "market": "spread",
+      "model": "ncaam_avg_score_model",
+      "edge_bucket": "1-2",
+      "abs_edge": 1.2338,
+      "pocket_state": "cold",
+      "spread_pick": "Belmont",
+      "total_pick": null,
+      "roi": null,
+      "win_rate": null,
+      "graded_games": null,
+      "state_signature": null,
+      "spread_pocket_alignment": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 3,
+        "insufficient": 0
+      },
+      "total_pocket_alignment": {
+        "hot": 0,
+        "warm": 2,
+        "cold": 1,
+        "insufficient": 0
+      },
+      "leaderboard_score": 995.2338,
+      "reason": "ncaam_avg_score_model spread pocket state=cold (bucket 1-2); slate spread alignment H/W/C/I=0/0/3/0.",
+      "rank": 16
+    },
+    {
+      "game_id": "ncaam_401922527",
+      "matchup": "UIC @ Belmont",
+      "market": "spread",
+      "model": "ncaam_market_pressure_model",
+      "edge_bucket": "1-2",
+      "abs_edge": 1.2338,
+      "pocket_state": "cold",
+      "spread_pick": "Belmont",
+      "total_pick": null,
+      "roi": null,
+      "win_rate": null,
+      "graded_games": null,
+      "state_signature": null,
+      "spread_pocket_alignment": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 3,
+        "insufficient": 0
+      },
+      "total_pocket_alignment": {
+        "hot": 0,
+        "warm": 2,
+        "cold": 1,
+        "insufficient": 0
+      },
+      "leaderboard_score": 995.2338,
+      "reason": "ncaam_market_pressure_model spread pocket state=cold (bucket 1-2); slate spread alignment H/W/C/I=0/0/3/0.",
+      "rank": 17
+    },
+    {
+      "game_id": "ncaam_401922527",
+      "matchup": "UIC @ Belmont",
+      "market": "spread",
+      "model": "ncaam_momentum5_model",
+      "edge_bucket": "0-1",
+      "abs_edge": 0.6,
+      "pocket_state": "cold",
+      "spread_pick": "Belmont",
+      "total_pick": null,
+      "roi": null,
+      "win_rate": null,
+      "graded_games": null,
+      "state_signature": null,
+      "spread_pocket_alignment": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 3,
+        "insufficient": 0
+      },
+      "total_pocket_alignment": {
+        "hot": 0,
+        "warm": 2,
+        "cold": 1,
+        "insufficient": 0
+      },
+      "leaderboard_score": 994.6,
+      "reason": "ncaam_momentum5_model spread pocket state=cold (bucket 0-1); slate spread alignment H/W/C/I=0/0/3/0.",
+      "rank": 18
+    }
+  ],
+  "best_single_model_total": [
+    {
+      "game_id": "ncaam_401921197",
+      "matchup": "Iona @ Siena",
+      "market": "total",
+      "model": "ncaam_market_pressure_model",
+      "edge_bucket": "8+",
+      "abs_edge": 16.7764,
+      "pocket_state": "hot",
+      "spread_pick": null,
+      "total_pick": "UNDER",
+      "roi": null,
+      "win_rate": null,
+      "graded_games": null,
+      "state_signature": null,
+      "spread_pocket_alignment": {
+        "hot": 0,
+        "warm": 3,
+        "cold": 0,
+        "insufficient": 0
+      },
+      "total_pocket_alignment": {
+        "hot": 1,
+        "warm": 2,
+        "cold": 0,
+        "insufficient": 0
+      },
+      "leaderboard_score": 3034.7764,
+      "reason": "ncaam_market_pressure_model total pocket state=hot (bucket 8+); slate total alignment H/W/C/I=1/2/0/0.",
+      "rank": 1
+    },
+    {
+      "game_id": "ncaam_401921197",
+      "matchup": "Iona @ Siena",
+      "market": "total",
+      "model": "ncaam_momentum5_model",
+      "edge_bucket": "8+",
+      "abs_edge": 33.0,
+      "pocket_state": "warm",
+      "spread_pick": null,
+      "total_pick": "UNDER",
+      "roi": null,
+      "win_rate": null,
+      "graded_games": null,
+      "state_signature": null,
+      "spread_pocket_alignment": {
+        "hot": 0,
+        "warm": 3,
+        "cold": 0,
+        "insufficient": 0
+      },
+      "total_pocket_alignment": {
+        "hot": 1,
+        "warm": 2,
+        "cold": 0,
+        "insufficient": 0
+      },
+      "leaderboard_score": 2038.0,
+      "reason": "ncaam_momentum5_model total pocket state=warm (bucket 8+); slate total alignment H/W/C/I=1/2/0/0.",
+      "rank": 2
+    },
+    {
+      "game_id": "ncaam_401921197",
+      "matchup": "Iona @ Siena",
+      "market": "total",
+      "model": "ncaam_avg_score_model",
+      "edge_bucket": "8+",
+      "abs_edge": 22.3686,
+      "pocket_state": "warm",
+      "spread_pick": null,
+      "total_pick": "UNDER",
+      "roi": null,
+      "win_rate": null,
+      "graded_games": null,
+      "state_signature": null,
+      "spread_pocket_alignment": {
+        "hot": 0,
+        "warm": 3,
+        "cold": 0,
+        "insufficient": 0
+      },
+      "total_pocket_alignment": {
+        "hot": 1,
+        "warm": 2,
+        "cold": 0,
+        "insufficient": 0
+      },
+      "leaderboard_score": 2038.0,
+      "reason": "ncaam_avg_score_model total pocket state=warm (bucket 8+); slate total alignment H/W/C/I=1/2/0/0.",
+      "rank": 3
+    },
+    {
+      "game_id": "ncaam_401924783",
+      "matchup": "Merrimack @ Manhattan",
+      "market": "total",
+      "model": "ncaam_momentum5_model",
+      "edge_bucket": "8+",
+      "abs_edge": 19.6,
+      "pocket_state": "warm",
+      "spread_pick": null,
+      "total_pick": "UNDER",
+      "roi": null,
+      "win_rate": null,
+      "graded_games": null,
+      "state_signature": null,
+      "spread_pocket_alignment": {
+        "hot": 0,
+        "warm": 1,
+        "cold": 2,
+        "insufficient": 0
+      },
+      "total_pocket_alignment": {
+        "hot": 0,
+        "warm": 1,
+        "cold": 2,
+        "insufficient": 0
+      },
+      "leaderboard_score": 2019.6,
+      "reason": "ncaam_momentum5_model total pocket state=warm (bucket 8+); slate total alignment H/W/C/I=0/1/2/0.",
+      "rank": 4
+    },
+    {
+      "game_id": "ncaam_401924849",
+      "matchup": "Niagara @ Sacred Heart",
+      "market": "total",
+      "model": "ncaam_momentum5_model",
+      "edge_bucket": "8+",
+      "abs_edge": 10.8,
+      "pocket_state": "warm",
+      "spread_pick": null,
+      "total_pick": "UNDER",
+      "roi": null,
+      "win_rate": null,
+      "graded_games": null,
+      "state_signature": null,
+      "spread_pocket_alignment": {
+        "hot": 0,
+        "warm": 1,
+        "cold": 2,
+        "insufficient": 0
+      },
+      "total_pocket_alignment": {
+        "hot": 0,
+        "warm": 2,
+        "cold": 1,
+        "insufficient": 0
+      },
+      "leaderboard_score": 2016.8,
+      "reason": "ncaam_momentum5_model total pocket state=warm (bucket 8+); slate total alignment H/W/C/I=0/2/1/0.",
+      "rank": 5
+    },
+    {
+      "game_id": "ncaam_401924768",
+      "matchup": "Fairfield @ Rider",
+      "market": "total",
+      "model": "ncaam_momentum5_model",
+      "edge_bucket": "8+",
+      "abs_edge": 16.6,
+      "pocket_state": "warm",
+      "spread_pick": null,
+      "total_pick": "UNDER",
+      "roi": null,
+      "win_rate": null,
+      "graded_games": null,
+      "state_signature": null,
+      "spread_pocket_alignment": {
+        "hot": 0,
+        "warm": 1,
+        "cold": 2,
+        "insufficient": 0
+      },
+      "total_pocket_alignment": {
+        "hot": 0,
+        "warm": 1,
+        "cold": 2,
+        "insufficient": 0
+      },
+      "leaderboard_score": 2016.6,
+      "reason": "ncaam_momentum5_model total pocket state=warm (bucket 8+); slate total alignment H/W/C/I=0/1/2/0.",
+      "rank": 6
+    },
+    {
+      "game_id": "ncaam_401922527",
+      "matchup": "UIC @ Belmont",
+      "market": "total",
+      "model": "ncaam_avg_score_model",
+      "edge_bucket": "8+",
+      "abs_edge": 8.8088,
+      "pocket_state": "warm",
+      "spread_pick": null,
+      "total_pick": "OVER",
+      "roi": null,
+      "win_rate": null,
+      "graded_games": null,
+      "state_signature": null,
+      "spread_pocket_alignment": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 3,
+        "insufficient": 0
+      },
+      "total_pocket_alignment": {
+        "hot": 0,
+        "warm": 2,
+        "cold": 1,
+        "insufficient": 0
+      },
+      "leaderboard_score": 2014.8088,
+      "reason": "ncaam_avg_score_model total pocket state=warm (bucket 8+); slate total alignment H/W/C/I=0/2/1/0.",
+      "rank": 7
+    },
+    {
+      "game_id": "ncaam_401924849",
+      "matchup": "Niagara @ Sacred Heart",
+      "market": "total",
+      "model": "ncaam_avg_score_model",
+      "edge_bucket": "8+",
+      "abs_edge": 8.6133,
+      "pocket_state": "warm",
+      "spread_pick": null,
+      "total_pick": "UNDER",
+      "roi": null,
+      "win_rate": null,
+      "graded_games": null,
+      "state_signature": null,
+      "spread_pocket_alignment": {
+        "hot": 0,
+        "warm": 1,
+        "cold": 2,
+        "insufficient": 0
+      },
+      "total_pocket_alignment": {
+        "hot": 0,
+        "warm": 2,
+        "cold": 1,
+        "insufficient": 0
+      },
+      "leaderboard_score": 2014.6133,
+      "reason": "ncaam_avg_score_model total pocket state=warm (bucket 8+); slate total alignment H/W/C/I=0/2/1/0.",
+      "rank": 8
+    },
+    {
+      "game_id": "ncaam_401922527",
+      "matchup": "UIC @ Belmont",
+      "market": "total",
+      "model": "ncaam_momentum5_model",
+      "edge_bucket": "2-4",
+      "abs_edge": 3.4,
+      "pocket_state": "warm",
+      "spread_pick": null,
+      "total_pick": "OVER",
+      "roi": null,
+      "win_rate": null,
+      "graded_games": null,
+      "state_signature": null,
+      "spread_pocket_alignment": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 3,
+        "insufficient": 0
+      },
+      "total_pocket_alignment": {
+        "hot": 0,
+        "warm": 2,
+        "cold": 1,
+        "insufficient": 0
+      },
+      "leaderboard_score": 2009.4,
+      "reason": "ncaam_momentum5_model total pocket state=warm (bucket 2-4); slate total alignment H/W/C/I=0/2/1/0.",
+      "rank": 9
+    },
+    {
+      "game_id": "ncaam_401924865",
+      "matchup": "Saint Peter's @ Quinnipiac",
+      "market": "total",
+      "model": "ncaam_momentum5_model",
+      "edge_bucket": "4-6",
+      "abs_edge": 4.4,
+      "pocket_state": "warm",
+      "spread_pick": null,
+      "total_pick": "OVER",
+      "roi": null,
+      "win_rate": null,
+      "graded_games": null,
+      "state_signature": null,
+      "spread_pocket_alignment": {
+        "hot": 0,
+        "warm": 3,
+        "cold": 0,
+        "insufficient": 0
+      },
+      "total_pocket_alignment": {
+        "hot": 0,
+        "warm": 1,
+        "cold": 2,
+        "insufficient": 0
+      },
+      "leaderboard_score": 2004.4,
+      "reason": "ncaam_momentum5_model total pocket state=warm (bucket 4-6); slate total alignment H/W/C/I=0/1/2/0.",
+      "rank": 10
+    },
+    {
+      "game_id": "ncaam_401922527",
+      "matchup": "UIC @ Belmont",
+      "market": "total",
+      "model": "ncaam_market_pressure_model",
+      "edge_bucket": "6-8",
+      "abs_edge": 6.6066,
+      "pocket_state": "cold",
+      "spread_pick": null,
+      "total_pick": "OVER",
+      "roi": null,
+      "win_rate": null,
+      "graded_games": null,
+      "state_signature": null,
+      "spread_pocket_alignment": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 3,
+        "insufficient": 0
+      },
+      "total_pocket_alignment": {
+        "hot": 0,
+        "warm": 2,
+        "cold": 1,
+        "insufficient": 0
+      },
+      "leaderboard_score": 1012.6066,
+      "reason": "ncaam_market_pressure_model total pocket state=cold (bucket 6-8); slate total alignment H/W/C/I=0/2/1/0.",
+      "rank": 11
+    },
+    {
+      "game_id": "ncaam_401924849",
+      "matchup": "Niagara @ Sacred Heart",
+      "market": "total",
+      "model": "ncaam_market_pressure_model",
+      "edge_bucket": "6-8",
+      "abs_edge": 6.46,
+      "pocket_state": "cold",
+      "spread_pick": null,
+      "total_pick": "UNDER",
+      "roi": null,
+      "win_rate": null,
+      "graded_games": null,
+      "state_signature": null,
+      "spread_pocket_alignment": {
+        "hot": 0,
+        "warm": 1,
+        "cold": 2,
+        "insufficient": 0
+      },
+      "total_pocket_alignment": {
+        "hot": 0,
+        "warm": 2,
+        "cold": 1,
+        "insufficient": 0
+      },
+      "leaderboard_score": 1012.46,
+      "reason": "ncaam_market_pressure_model total pocket state=cold (bucket 6-8); slate total alignment H/W/C/I=0/2/1/0.",
+      "rank": 12
+    },
+    {
+      "game_id": "ncaam_401924865",
+      "matchup": "Saint Peter's @ Quinnipiac",
+      "market": "total",
+      "model": "ncaam_avg_score_model",
+      "edge_bucket": "4-6",
+      "abs_edge": 5.7359,
+      "pocket_state": "cold",
+      "spread_pick": null,
+      "total_pick": "OVER",
+      "roi": null,
+      "win_rate": null,
+      "graded_games": null,
+      "state_signature": null,
+      "spread_pocket_alignment": {
+        "hot": 0,
+        "warm": 3,
+        "cold": 0,
+        "insufficient": 0
+      },
+      "total_pocket_alignment": {
+        "hot": 0,
+        "warm": 1,
+        "cold": 2,
+        "insufficient": 0
+      },
+      "leaderboard_score": 1005.7359,
+      "reason": "ncaam_avg_score_model total pocket state=cold (bucket 4-6); slate total alignment H/W/C/I=0/1/2/0.",
+      "rank": 13
+    },
+    {
+      "game_id": "ncaam_401924768",
+      "matchup": "Fairfield @ Rider",
+      "market": "total",
+      "model": "ncaam_avg_score_model",
+      "edge_bucket": "4-6",
+      "abs_edge": 4.6785,
+      "pocket_state": "cold",
+      "spread_pick": null,
+      "total_pick": "UNDER",
+      "roi": null,
+      "win_rate": null,
+      "graded_games": null,
+      "state_signature": null,
+      "spread_pocket_alignment": {
+        "hot": 0,
+        "warm": 1,
+        "cold": 2,
+        "insufficient": 0
+      },
+      "total_pocket_alignment": {
+        "hot": 0,
+        "warm": 1,
+        "cold": 2,
+        "insufficient": 0
+      },
+      "leaderboard_score": 1004.6785,
+      "reason": "ncaam_avg_score_model total pocket state=cold (bucket 4-6); slate total alignment H/W/C/I=0/1/2/0.",
+      "rank": 14
+    },
+    {
+      "game_id": "ncaam_401924865",
+      "matchup": "Saint Peter's @ Quinnipiac",
+      "market": "total",
+      "model": "ncaam_market_pressure_model",
+      "edge_bucket": "4-6",
+      "abs_edge": 4.3019,
+      "pocket_state": "cold",
+      "spread_pick": null,
+      "total_pick": "OVER",
+      "roi": null,
+      "win_rate": null,
+      "graded_games": null,
+      "state_signature": null,
+      "spread_pocket_alignment": {
+        "hot": 0,
+        "warm": 3,
+        "cold": 0,
+        "insufficient": 0
+      },
+      "total_pocket_alignment": {
+        "hot": 0,
+        "warm": 1,
+        "cold": 2,
+        "insufficient": 0
+      },
+      "leaderboard_score": 1004.3019,
+      "reason": "ncaam_market_pressure_model total pocket state=cold (bucket 4-6); slate total alignment H/W/C/I=0/1/2/0.",
+      "rank": 15
+    },
+    {
+      "game_id": "ncaam_401924768",
+      "matchup": "Fairfield @ Rider",
+      "market": "total",
+      "model": "ncaam_market_pressure_model",
+      "edge_bucket": "2-4",
+      "abs_edge": 3.5089,
+      "pocket_state": "cold",
+      "spread_pick": null,
+      "total_pick": "UNDER",
+      "roi": null,
+      "win_rate": null,
+      "graded_games": null,
+      "state_signature": null,
+      "spread_pocket_alignment": {
+        "hot": 0,
+        "warm": 1,
+        "cold": 2,
+        "insufficient": 0
+      },
+      "total_pocket_alignment": {
+        "hot": 0,
+        "warm": 1,
+        "cold": 2,
+        "insufficient": 0
+      },
+      "leaderboard_score": 1003.5089,
+      "reason": "ncaam_market_pressure_model total pocket state=cold (bucket 2-4); slate total alignment H/W/C/I=0/1/2/0.",
+      "rank": 16
+    },
+    {
+      "game_id": "ncaam_401924783",
+      "matchup": "Merrimack @ Manhattan",
+      "market": "total",
+      "model": "ncaam_avg_score_model",
+      "edge_bucket": "0-1",
+      "abs_edge": 0.9585,
+      "pocket_state": "cold",
+      "spread_pick": null,
+      "total_pick": "UNDER",
+      "roi": null,
+      "win_rate": null,
+      "graded_games": null,
+      "state_signature": null,
+      "spread_pocket_alignment": {
+        "hot": 0,
+        "warm": 1,
+        "cold": 2,
+        "insufficient": 0
+      },
+      "total_pocket_alignment": {
+        "hot": 0,
+        "warm": 1,
+        "cold": 2,
+        "insufficient": 0
+      },
+      "leaderboard_score": 1000.9585,
+      "reason": "ncaam_avg_score_model total pocket state=cold (bucket 0-1); slate total alignment H/W/C/I=0/1/2/0.",
+      "rank": 17
+    },
+    {
+      "game_id": "ncaam_401924783",
+      "matchup": "Merrimack @ Manhattan",
+      "market": "total",
+      "model": "ncaam_market_pressure_model",
+      "edge_bucket": "0-1",
+      "abs_edge": 0.7189,
+      "pocket_state": "cold",
+      "spread_pick": null,
+      "total_pick": "UNDER",
+      "roi": null,
+      "win_rate": null,
+      "graded_games": null,
+      "state_signature": null,
+      "spread_pocket_alignment": {
+        "hot": 0,
+        "warm": 1,
+        "cold": 2,
+        "insufficient": 0
+      },
+      "total_pocket_alignment": {
+        "hot": 0,
+        "warm": 1,
+        "cold": 2,
+        "insufficient": 0
+      },
+      "leaderboard_score": 1000.7189,
+      "reason": "ncaam_market_pressure_model total pocket state=cold (bucket 0-1); slate total alignment H/W/C/I=0/1/2/0.",
+      "rank": 18
+    }
+  ],
+  "best_pair_spread": [
+    {
+      "game_id": "ncaam_401921197",
+      "matchup": "Iona @ Siena",
+      "market": "spread",
+      "combo_kind": "pair",
+      "models_key": "ncaam_avg_score_model|ncaam_market_pressure_model",
+      "state_signature": "ncaam_avg_score_model:warm|ncaam_market_pressure_model:warm",
+      "spread_pick": "Iona",
+      "total_pick": null,
+      "roi": 0.0036,
+      "win_rate": 0.524,
+      "graded_games": 3861,
+      "combo_state": "warm",
+      "spread_pocket_alignment": {
+        "hot": 0,
+        "warm": 3,
+        "cold": 0,
+        "insufficient": 0
+      },
+      "total_pocket_alignment": {
+        "hot": 1,
+        "warm": 2,
+        "cold": 0,
+        "insufficient": 0
+      },
+      "leaderboard_score": 11769.0,
+      "reason": "Historical pair spread ROI=0.0036 over 3861 graded combo legs; pocket state=warm for signature match.",
+      "rank": 1
+    },
+    {
+      "game_id": "ncaam_401924865",
+      "matchup": "Saint Peter's @ Quinnipiac",
+      "market": "spread",
+      "combo_kind": "pair",
+      "models_key": "ncaam_avg_score_model|ncaam_market_pressure_model",
+      "state_signature": "ncaam_avg_score_model:warm|ncaam_market_pressure_model:warm",
+      "spread_pick": "Saint Peter's",
+      "total_pick": null,
+      "roi": 0.0036,
+      "win_rate": 0.524,
+      "graded_games": 3861,
+      "combo_state": "warm",
+      "spread_pocket_alignment": {
+        "hot": 0,
+        "warm": 3,
+        "cold": 0,
+        "insufficient": 0
+      },
+      "total_pocket_alignment": {
+        "hot": 0,
+        "warm": 1,
+        "cold": 2,
+        "insufficient": 0
+      },
+      "leaderboard_score": 11769.0,
+      "reason": "Historical pair spread ROI=0.0036 over 3861 graded combo legs; pocket state=warm for signature match.",
+      "rank": 2
+    },
+    {
+      "game_id": "ncaam_401922527",
+      "matchup": "UIC @ Belmont",
+      "market": "spread",
+      "combo_kind": "pair",
+      "models_key": "ncaam_avg_score_model|ncaam_market_pressure_model",
+      "state_signature": "ncaam_avg_score_model:cold|ncaam_market_pressure_model:cold",
+      "spread_pick": "Belmont",
+      "total_pick": null,
+      "roi": -0.0281,
+      "win_rate": 0.5075,
+      "graded_games": 997,
+      "combo_state": "cold",
+      "spread_pocket_alignment": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 3,
+        "insufficient": 0
+      },
+      "total_pocket_alignment": {
+        "hot": 0,
+        "warm": 2,
+        "cold": 1,
+        "insufficient": 0
+      },
+      "leaderboard_score": 2710.0,
+      "reason": "Historical pair spread ROI=-0.0281 over 997 graded combo legs; pocket state=cold for signature match.",
+      "rank": 3
+    },
+    {
+      "game_id": "ncaam_401924849",
+      "matchup": "Niagara @ Sacred Heart",
+      "market": "spread",
+      "combo_kind": "pair",
+      "models_key": "ncaam_avg_score_model|ncaam_market_pressure_model",
+      "state_signature": "ncaam_avg_score_model:cold|ncaam_market_pressure_model:cold",
+      "spread_pick": "Niagara",
+      "total_pick": null,
+      "roi": -0.0281,
+      "win_rate": 0.5075,
+      "graded_games": 997,
+      "combo_state": "cold",
+      "spread_pocket_alignment": {
+        "hot": 0,
+        "warm": 1,
+        "cold": 2,
+        "insufficient": 0
+      },
+      "total_pocket_alignment": {
+        "hot": 0,
+        "warm": 2,
+        "cold": 1,
+        "insufficient": 0
+      },
+      "leaderboard_score": 2710.0,
+      "reason": "Historical pair spread ROI=-0.0281 over 997 graded combo legs; pocket state=cold for signature match.",
+      "rank": 4
+    },
+    {
+      "game_id": "ncaam_401924783",
+      "matchup": "Merrimack @ Manhattan",
+      "market": "spread",
+      "combo_kind": "pair",
+      "models_key": "ncaam_avg_score_model|ncaam_market_pressure_model",
+      "state_signature": "ncaam_avg_score_model:cold|ncaam_market_pressure_model:cold",
+      "spread_pick": "Manhattan",
+      "total_pick": null,
+      "roi": -0.0281,
+      "win_rate": 0.5075,
+      "graded_games": 997,
+      "combo_state": "cold",
+      "spread_pocket_alignment": {
+        "hot": 0,
+        "warm": 1,
+        "cold": 2,
+        "insufficient": 0
+      },
+      "total_pocket_alignment": {
+        "hot": 0,
+        "warm": 1,
+        "cold": 2,
+        "insufficient": 0
+      },
+      "leaderboard_score": 2710.0,
+      "reason": "Historical pair spread ROI=-0.0281 over 997 graded combo legs; pocket state=cold for signature match.",
+      "rank": 5
+    },
+    {
+      "game_id": "ncaam_401924768",
+      "matchup": "Fairfield @ Rider",
+      "market": "spread",
+      "combo_kind": "pair",
+      "models_key": "ncaam_avg_score_model|ncaam_market_pressure_model",
+      "state_signature": "ncaam_avg_score_model:cold|ncaam_market_pressure_model:cold",
+      "spread_pick": "Rider",
+      "total_pick": null,
+      "roi": -0.0281,
+      "win_rate": 0.5075,
+      "graded_games": 997,
+      "combo_state": "cold",
+      "spread_pocket_alignment": {
+        "hot": 0,
+        "warm": 1,
+        "cold": 2,
+        "insufficient": 0
+      },
+      "total_pocket_alignment": {
+        "hot": 0,
+        "warm": 1,
+        "cold": 2,
+        "insufficient": 0
+      },
+      "leaderboard_score": 2710.0,
+      "reason": "Historical pair spread ROI=-0.0281 over 997 graded combo legs; pocket state=cold for signature match.",
+      "rank": 6
+    }
+  ],
+  "best_pair_total": [
+    {
+      "game_id": "ncaam_401924865",
+      "matchup": "Saint Peter's @ Quinnipiac",
+      "market": "total",
+      "combo_kind": "pair",
+      "models_key": "ncaam_avg_score_model|ncaam_market_pressure_model",
+      "state_signature": "ncaam_avg_score_model:cold|ncaam_market_pressure_model:cold",
+      "spread_pick": null,
+      "total_pick": "OVER",
+      "roi": -0.0519,
+      "win_rate": 0.4953,
+      "graded_games": 4056,
+      "combo_state": "cold",
+      "spread_pocket_alignment": {
+        "hot": 0,
+        "warm": 3,
+        "cold": 0,
+        "insufficient": 0
+      },
+      "total_pocket_alignment": {
+        "hot": 0,
+        "warm": 1,
+        "cold": 2,
+        "insufficient": 0
+      },
+      "leaderboard_score": 11649.0,
+      "reason": "Historical pair total ROI=-0.0519 over 4056 graded combo legs; pocket state=cold for signature match.",
+      "rank": 1
+    },
+    {
+      "game_id": "ncaam_401924783",
+      "matchup": "Merrimack @ Manhattan",
+      "market": "total",
+      "combo_kind": "pair",
+      "models_key": "ncaam_avg_score_model|ncaam_market_pressure_model",
+      "state_signature": "ncaam_avg_score_model:cold|ncaam_market_pressure_model:cold",
+      "spread_pick": null,
+      "total_pick": "UNDER",
+      "roi": -0.0519,
+      "win_rate": 0.4953,
+      "graded_games": 4056,
+      "combo_state": "cold",
+      "spread_pocket_alignment": {
+        "hot": 0,
+        "warm": 1,
+        "cold": 2,
+        "insufficient": 0
+      },
+      "total_pocket_alignment": {
+        "hot": 0,
+        "warm": 1,
+        "cold": 2,
+        "insufficient": 0
+      },
+      "leaderboard_score": 11649.0,
+      "reason": "Historical pair total ROI=-0.0519 over 4056 graded combo legs; pocket state=cold for signature match.",
+      "rank": 2
+    },
+    {
+      "game_id": "ncaam_401924768",
+      "matchup": "Fairfield @ Rider",
+      "market": "total",
+      "combo_kind": "pair",
+      "models_key": "ncaam_avg_score_model|ncaam_market_pressure_model",
+      "state_signature": "ncaam_avg_score_model:cold|ncaam_market_pressure_model:cold",
+      "spread_pick": null,
+      "total_pick": "UNDER",
+      "roi": -0.0519,
+      "win_rate": 0.4953,
+      "graded_games": 4056,
+      "combo_state": "cold",
+      "spread_pocket_alignment": {
+        "hot": 0,
+        "warm": 1,
+        "cold": 2,
+        "insufficient": 0
+      },
+      "total_pocket_alignment": {
+        "hot": 0,
+        "warm": 1,
+        "cold": 2,
+        "insufficient": 0
+      },
+      "leaderboard_score": 11649.0,
+      "reason": "Historical pair total ROI=-0.0519 over 4056 graded combo legs; pocket state=cold for signature match.",
+      "rank": 3
+    },
+    {
+      "game_id": "ncaam_401922527",
+      "matchup": "UIC @ Belmont",
+      "market": "total",
+      "combo_kind": "pair",
+      "models_key": "ncaam_market_pressure_model|ncaam_momentum5_model",
+      "state_signature": "ncaam_market_pressure_model:cold|ncaam_momentum5_model:warm",
+      "spread_pick": null,
+      "total_pick": "OVER",
+      "roi": -0.2942,
+      "win_rate": 0.3691,
+      "graded_games": 3530,
+      "combo_state": "cold",
+      "spread_pocket_alignment": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 3,
+        "insufficient": 0
+      },
+      "total_pocket_alignment": {
+        "hot": 0,
+        "warm": 2,
+        "cold": 1,
+        "insufficient": 0
+      },
+      "leaderboard_score": 7648.0,
+      "reason": "Historical pair total ROI=-0.2942 over 3530 graded combo legs; pocket state=cold for signature match.",
+      "rank": 4
+    },
+    {
+      "game_id": "ncaam_401924849",
+      "matchup": "Niagara @ Sacred Heart",
+      "market": "total",
+      "combo_kind": "pair",
+      "models_key": "ncaam_market_pressure_model|ncaam_momentum5_model",
+      "state_signature": "ncaam_market_pressure_model:cold|ncaam_momentum5_model:warm",
+      "spread_pick": null,
+      "total_pick": "UNDER",
+      "roi": -0.2942,
+      "win_rate": 0.3691,
+      "graded_games": 3530,
+      "combo_state": "cold",
+      "spread_pocket_alignment": {
+        "hot": 0,
+        "warm": 1,
+        "cold": 2,
+        "insufficient": 0
+      },
+      "total_pocket_alignment": {
+        "hot": 0,
+        "warm": 2,
+        "cold": 1,
+        "insufficient": 0
+      },
+      "leaderboard_score": 7648.0,
+      "reason": "Historical pair total ROI=-0.2942 over 3530 graded combo legs; pocket state=cold for signature match.",
+      "rank": 5
+    },
+    {
+      "game_id": "ncaam_401921197",
+      "matchup": "Iona @ Siena",
+      "market": "total",
+      "combo_kind": "pair",
+      "models_key": "ncaam_avg_score_model|ncaam_momentum5_model",
+      "state_signature": "ncaam_avg_score_model:warm|ncaam_momentum5_model:warm",
+      "spread_pick": null,
+      "total_pick": "UNDER",
+      "roi": -0.0486,
+      "win_rate": 0.4972,
+      "graded_games": 881,
+      "combo_state": "cold",
+      "spread_pocket_alignment": {
+        "hot": 0,
+        "warm": 3,
+        "cold": 0,
+        "insufficient": 0
+      },
+      "total_pocket_alignment": {
+        "hot": 1,
+        "warm": 2,
+        "cold": 0,
+        "insufficient": 0
+      },
+      "leaderboard_score": 2157.0,
+      "reason": "Historical pair total ROI=-0.0486 over 881 graded combo legs; pocket state=cold for signature match.",
+      "rank": 6
+    }
+  ],
+  "best_triple_spread": [
+    {
+      "game_id": "ncaam_401921197",
+      "matchup": "Iona @ Siena",
+      "market": "spread",
+      "combo_kind": "triple",
+      "models_key": "ncaam_avg_score_model|ncaam_market_pressure_model|ncaam_momentum5_model",
+      "state_signature": "ncaam_avg_score_model:warm|ncaam_market_pressure_model:warm|ncaam_momentum5_model:warm",
+      "spread_pick": "Iona",
+      "total_pick": null,
+      "roi": -0.0774,
+      "win_rate": 0.4813,
+      "graded_games": 3152,
+      "combo_state": "cold",
+      "spread_pocket_alignment": {
+        "hot": 0,
+        "warm": 3,
+        "cold": 0,
+        "insufficient": 0
+      },
+      "total_pocket_alignment": {
+        "hot": 1,
+        "warm": 2,
+        "cold": 0,
+        "insufficient": 0
+      },
+      "leaderboard_score": 8682.0,
+      "reason": "Historical triple spread ROI=-0.0774 over 3152 graded combo legs; pocket state=cold for signature match.",
+      "rank": 1
+    },
+    {
+      "game_id": "ncaam_401924865",
+      "matchup": "Saint Peter's @ Quinnipiac",
+      "market": "spread",
+      "combo_kind": "triple",
+      "models_key": "ncaam_avg_score_model|ncaam_market_pressure_model|ncaam_momentum5_model",
+      "state_signature": "ncaam_avg_score_model:warm|ncaam_market_pressure_model:warm|ncaam_momentum5_model:warm",
+      "spread_pick": "Saint Peter's",
+      "total_pick": null,
+      "roi": -0.0774,
+      "win_rate": 0.4813,
+      "graded_games": 3152,
+      "combo_state": "cold",
+      "spread_pocket_alignment": {
+        "hot": 0,
+        "warm": 3,
+        "cold": 0,
+        "insufficient": 0
+      },
+      "total_pocket_alignment": {
+        "hot": 0,
+        "warm": 1,
+        "cold": 2,
+        "insufficient": 0
+      },
+      "leaderboard_score": 8682.0,
+      "reason": "Historical triple spread ROI=-0.0774 over 3152 graded combo legs; pocket state=cold for signature match.",
+      "rank": 2
+    },
+    {
+      "game_id": "ncaam_401924849",
+      "matchup": "Niagara @ Sacred Heart",
+      "market": "spread",
+      "combo_kind": "triple",
+      "models_key": "ncaam_avg_score_model|ncaam_market_pressure_model|ncaam_momentum5_model",
+      "state_signature": "ncaam_avg_score_model:cold|ncaam_market_pressure_model:cold|ncaam_momentum5_model:warm",
+      "spread_pick": "Niagara",
+      "total_pick": null,
+      "roi": -0.4411,
+      "win_rate": 0.292,
+      "graded_games": 702,
+      "combo_state": "cold",
+      "spread_pocket_alignment": {
+        "hot": 0,
+        "warm": 1,
+        "cold": 2,
+        "insufficient": 0
+      },
+      "total_pocket_alignment": {
+        "hot": 0,
+        "warm": 2,
+        "cold": 1,
+        "insufficient": 0
+      },
+      "leaderboard_score": -2305.0,
+      "reason": "Historical triple spread ROI=-0.4411 over 702 graded combo legs; pocket state=cold for signature match.",
+      "rank": 3
+    },
+    {
+      "game_id": "ncaam_401924783",
+      "matchup": "Merrimack @ Manhattan",
+      "market": "spread",
+      "combo_kind": "triple",
+      "models_key": "ncaam_avg_score_model|ncaam_market_pressure_model|ncaam_momentum5_model",
+      "state_signature": "ncaam_avg_score_model:cold|ncaam_market_pressure_model:cold|ncaam_momentum5_model:warm",
+      "spread_pick": "Manhattan",
+      "total_pick": null,
+      "roi": -0.4411,
+      "win_rate": 0.292,
+      "graded_games": 702,
+      "combo_state": "cold",
+      "spread_pocket_alignment": {
+        "hot": 0,
+        "warm": 1,
+        "cold": 2,
+        "insufficient": 0
+      },
+      "total_pocket_alignment": {
+        "hot": 0,
+        "warm": 1,
+        "cold": 2,
+        "insufficient": 0
+      },
+      "leaderboard_score": -2305.0,
+      "reason": "Historical triple spread ROI=-0.4411 over 702 graded combo legs; pocket state=cold for signature match.",
+      "rank": 4
+    },
+    {
+      "game_id": "ncaam_401924768",
+      "matchup": "Fairfield @ Rider",
+      "market": "spread",
+      "combo_kind": "triple",
+      "models_key": "ncaam_avg_score_model|ncaam_market_pressure_model|ncaam_momentum5_model",
+      "state_signature": "ncaam_avg_score_model:cold|ncaam_market_pressure_model:cold|ncaam_momentum5_model:warm",
+      "spread_pick": "Rider",
+      "total_pick": null,
+      "roi": -0.4411,
+      "win_rate": 0.292,
+      "graded_games": 702,
+      "combo_state": "cold",
+      "spread_pocket_alignment": {
+        "hot": 0,
+        "warm": 1,
+        "cold": 2,
+        "insufficient": 0
+      },
+      "total_pocket_alignment": {
+        "hot": 0,
+        "warm": 1,
+        "cold": 2,
+        "insufficient": 0
+      },
+      "leaderboard_score": -2305.0,
+      "reason": "Historical triple spread ROI=-0.4411 over 702 graded combo legs; pocket state=cold for signature match.",
+      "rank": 5
+    },
+    {
+      "game_id": "ncaam_401922527",
+      "matchup": "UIC @ Belmont",
+      "market": "spread",
+      "combo_kind": "triple",
+      "models_key": "ncaam_avg_score_model|ncaam_market_pressure_model|ncaam_momentum5_model",
+      "state_signature": "ncaam_avg_score_model:cold|ncaam_market_pressure_model:cold|ncaam_momentum5_model:cold",
+      "spread_pick": "Belmont",
+      "total_pick": null,
+      "roi": -0.3678,
+      "win_rate": 0.3275,
+      "graded_games": 287,
+      "combo_state": "cold",
+      "spread_pocket_alignment": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 3,
+        "insufficient": 0
+      },
+      "total_pocket_alignment": {
+        "hot": 0,
+        "warm": 2,
+        "cold": 1,
+        "insufficient": 0
+      },
+      "leaderboard_score": -2817.0,
+      "reason": "Historical triple spread ROI=-0.3678 over 287 graded combo legs; pocket state=cold for signature match.",
+      "rank": 6
+    }
+  ],
+  "best_triple_total": [
+    {
+      "game_id": "ncaam_401924865",
+      "matchup": "Saint Peter's @ Quinnipiac",
+      "market": "total",
+      "combo_kind": "triple",
+      "models_key": "ncaam_avg_score_model|ncaam_market_pressure_model|ncaam_momentum5_model",
+      "state_signature": "ncaam_avg_score_model:cold|ncaam_market_pressure_model:cold|ncaam_momentum5_model:warm",
+      "spread_pick": null,
+      "total_pick": "OVER",
+      "roi": -0.3213,
+      "win_rate": 0.355,
+      "graded_games": 3104,
+      "combo_state": "cold",
+      "spread_pocket_alignment": {
+        "hot": 0,
+        "warm": 3,
+        "cold": 0,
+        "insufficient": 0
+      },
+      "total_pocket_alignment": {
+        "hot": 0,
+        "warm": 1,
+        "cold": 2,
+        "insufficient": 0
+      },
+      "leaderboard_score": 6099.0,
+      "reason": "Historical triple total ROI=-0.3213 over 3104 graded combo legs; pocket state=cold for signature match.",
+      "rank": 1
+    },
+    {
+      "game_id": "ncaam_401924783",
+      "matchup": "Merrimack @ Manhattan",
+      "market": "total",
+      "combo_kind": "triple",
+      "models_key": "ncaam_avg_score_model|ncaam_market_pressure_model|ncaam_momentum5_model",
+      "state_signature": "ncaam_avg_score_model:cold|ncaam_market_pressure_model:cold|ncaam_momentum5_model:warm",
+      "spread_pick": null,
+      "total_pick": "UNDER",
+      "roi": -0.3213,
+      "win_rate": 0.355,
+      "graded_games": 3104,
+      "combo_state": "cold",
+      "spread_pocket_alignment": {
+        "hot": 0,
+        "warm": 1,
+        "cold": 2,
+        "insufficient": 0
+      },
+      "total_pocket_alignment": {
+        "hot": 0,
+        "warm": 1,
+        "cold": 2,
+        "insufficient": 0
+      },
+      "leaderboard_score": 6099.0,
+      "reason": "Historical triple total ROI=-0.3213 over 3104 graded combo legs; pocket state=cold for signature match.",
+      "rank": 2
+    },
+    {
+      "game_id": "ncaam_401924768",
+      "matchup": "Fairfield @ Rider",
+      "market": "total",
+      "combo_kind": "triple",
+      "models_key": "ncaam_avg_score_model|ncaam_market_pressure_model|ncaam_momentum5_model",
+      "state_signature": "ncaam_avg_score_model:cold|ncaam_market_pressure_model:cold|ncaam_momentum5_model:warm",
+      "spread_pick": null,
+      "total_pick": "UNDER",
+      "roi": -0.3213,
+      "win_rate": 0.355,
+      "graded_games": 3104,
+      "combo_state": "cold",
+      "spread_pocket_alignment": {
+        "hot": 0,
+        "warm": 1,
+        "cold": 2,
+        "insufficient": 0
+      },
+      "total_pocket_alignment": {
+        "hot": 0,
+        "warm": 1,
+        "cold": 2,
+        "insufficient": 0
+      },
+      "leaderboard_score": 6099.0,
+      "reason": "Historical triple total ROI=-0.3213 over 3104 graded combo legs; pocket state=cold for signature match.",
+      "rank": 3
+    },
+    {
+      "game_id": "ncaam_401921197",
+      "matchup": "Iona @ Siena",
+      "market": "total",
+      "combo_kind": "triple",
+      "models_key": "ncaam_avg_score_model|ncaam_market_pressure_model|ncaam_momentum5_model",
+      "state_signature": "ncaam_avg_score_model:warm|ncaam_market_pressure_model:hot|ncaam_momentum5_model:warm",
+      "spread_pick": null,
+      "total_pick": "UNDER",
+      "roi": -0.0012,
+      "win_rate": 0.5209,
+      "graded_games": 455,
+      "combo_state": "warm",
+      "spread_pocket_alignment": {
+        "hot": 0,
+        "warm": 3,
+        "cold": 0,
+        "insufficient": 0
+      },
+      "total_pocket_alignment": {
+        "hot": 1,
+        "warm": 2,
+        "cold": 0,
+        "insufficient": 0
+      },
+      "leaderboard_score": 1503.0,
+      "reason": "Historical triple total ROI=-0.0012 over 455 graded combo legs; pocket state=warm for signature match.",
+      "rank": 4
+    },
+    {
+      "game_id": "ncaam_401922527",
+      "matchup": "UIC @ Belmont",
+      "market": "total",
+      "combo_kind": "triple",
+      "models_key": "ncaam_avg_score_model|ncaam_market_pressure_model|ncaam_momentum5_model",
+      "state_signature": "ncaam_avg_score_model:warm|ncaam_market_pressure_model:cold|ncaam_momentum5_model:warm",
+      "spread_pick": null,
+      "total_pick": "OVER",
+      "roi": -0.0992,
+      "win_rate": 0.4718,
+      "graded_games": 426,
+      "combo_state": "cold",
+      "spread_pocket_alignment": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 3,
+        "insufficient": 0
+      },
+      "total_pocket_alignment": {
+        "hot": 0,
+        "warm": 2,
+        "cold": 1,
+        "insufficient": 0
+      },
+      "leaderboard_score": 286.0,
+      "reason": "Historical triple total ROI=-0.0992 over 426 graded combo legs; pocket state=cold for signature match.",
+      "rank": 5
+    },
+    {
+      "game_id": "ncaam_401924849",
+      "matchup": "Niagara @ Sacred Heart",
+      "market": "total",
+      "combo_kind": "triple",
+      "models_key": "ncaam_avg_score_model|ncaam_market_pressure_model|ncaam_momentum5_model",
+      "state_signature": "ncaam_avg_score_model:warm|ncaam_market_pressure_model:cold|ncaam_momentum5_model:warm",
+      "spread_pick": null,
+      "total_pick": "UNDER",
+      "roi": -0.0992,
+      "win_rate": 0.4718,
+      "graded_games": 426,
+      "combo_state": "cold",
+      "spread_pocket_alignment": {
+        "hot": 0,
+        "warm": 1,
+        "cold": 2,
+        "insufficient": 0
+      },
+      "total_pocket_alignment": {
+        "hot": 0,
+        "warm": 2,
+        "cold": 1,
+        "insufficient": 0
+      },
+      "leaderboard_score": 286.0,
+      "reason": "Historical triple total ROI=-0.0992 over 426 graded combo legs; pocket state=cold for signature match.",
+      "rank": 6
+    }
+  ],
+  "strongest_spread_cluster": [
+    {
+      "game_id": "ncaam_401921197",
+      "matchup": "Iona @ Siena",
+      "spread_pick": "Iona",
+      "spread_pocket_alignment": {
+        "hot": 0,
+        "warm": 3,
+        "cold": 0,
+        "insufficient": 0
+      },
+      "cluster_score": 3.0,
+      "leaderboard_score": 3.0,
+      "reason": "Slate spread pocket state mix (hot/warm/cold/insufficient) for this game.",
+      "rank": 1
+    },
+    {
+      "game_id": "ncaam_401924865",
+      "matchup": "Saint Peter's @ Quinnipiac",
+      "spread_pick": "Saint Peter's",
+      "spread_pocket_alignment": {
+        "hot": 0,
+        "warm": 3,
+        "cold": 0,
+        "insufficient": 0
+      },
+      "cluster_score": 3.0,
+      "leaderboard_score": 3.0,
+      "reason": "Slate spread pocket state mix (hot/warm/cold/insufficient) for this game.",
+      "rank": 2
+    },
+    {
+      "game_id": "ncaam_401924849",
+      "matchup": "Niagara @ Sacred Heart",
+      "spread_pick": "Niagara",
+      "spread_pocket_alignment": {
+        "hot": 0,
+        "warm": 1,
+        "cold": 2,
+        "insufficient": 0
+      },
+      "cluster_score": 0.0,
+      "leaderboard_score": 0.0,
+      "reason": "Slate spread pocket state mix (hot/warm/cold/insufficient) for this game.",
+      "rank": 3
+    },
+    {
+      "game_id": "ncaam_401924783",
+      "matchup": "Merrimack @ Manhattan",
+      "spread_pick": "Manhattan",
+      "spread_pocket_alignment": {
+        "hot": 0,
+        "warm": 1,
+        "cold": 2,
+        "insufficient": 0
+      },
+      "cluster_score": 0.0,
+      "leaderboard_score": 0.0,
+      "reason": "Slate spread pocket state mix (hot/warm/cold/insufficient) for this game.",
+      "rank": 4
+    },
+    {
+      "game_id": "ncaam_401920284",
+      "matchup": "Canisius @ TBD_HOME",
+      "spread_pick": null,
+      "spread_pocket_alignment": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "insufficient": 0
+      },
+      "cluster_score": 0.0,
+      "leaderboard_score": 0.0,
+      "reason": "Slate spread pocket state mix (hot/warm/cold/insufficient) for this game.",
+      "rank": 5
+    },
+    {
+      "game_id": "ncaam_401924031",
+      "matchup": "Charleston So. @ Longwood",
+      "spread_pick": null,
+      "spread_pocket_alignment": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "insufficient": 0
+      },
+      "cluster_score": 0.0,
+      "leaderboard_score": 0.0,
+      "reason": "Slate spread pocket state mix (hot/warm/cold/insufficient) for this game.",
+      "rank": 6
+    },
+    {
+      "game_id": "ncaam_401922526",
+      "matchup": "Drake @ Murray St.",
+      "spread_pick": null,
+      "spread_pocket_alignment": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "insufficient": 0
+      },
+      "cluster_score": 0.0,
+      "leaderboard_score": 0.0,
+      "reason": "Slate spread pocket state mix (hot/warm/cold/insufficient) for this game.",
+      "rank": 7
+    },
+    {
+      "game_id": "ncaam_401924032",
+      "matchup": "Gardner-Webb @ Winthrop",
+      "spread_pick": null,
+      "spread_pocket_alignment": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "insufficient": 0
+      },
+      "cluster_score": 0.0,
+      "leaderboard_score": 0.0,
+      "reason": "Slate spread pocket state mix (hot/warm/cold/insufficient) for this game.",
+      "rank": 8
+    },
+    {
+      "game_id": "ncaam_401927753",
+      "matchup": "North Texas @ Wichita St.",
+      "spread_pick": null,
+      "spread_pocket_alignment": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "insufficient": 0
+      },
+      "cluster_score": 0.0,
+      "leaderboard_score": 0.0,
+      "reason": "Slate spread pocket state mix (hot/warm/cold/insufficient) for this game.",
+      "rank": 9
+    },
+    {
+      "game_id": "ncaam_401924033",
+      "matchup": "Presbyterian @ Radford",
+      "spread_pick": null,
+      "spread_pocket_alignment": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "insufficient": 0
+      },
+      "cluster_score": 0.0,
+      "leaderboard_score": 0.0,
+      "reason": "Slate spread pocket state mix (hot/warm/cold/insufficient) for this game.",
+      "rank": 10
+    },
+    {
+      "game_id": "ncaam_401929294",
+      "matchup": "TBD_AWAY @ Utah St.",
+      "spread_pick": null,
+      "spread_pocket_alignment": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "insufficient": 0
+      },
+      "cluster_score": 0.0,
+      "leaderboard_score": 0.0,
+      "reason": "Slate spread pocket state mix (hot/warm/cold/insufficient) for this game.",
+      "rank": 11
+    },
+    {
+      "game_id": "ncaam_401911711",
+      "matchup": "Tennessee St. @ Southern Ind.",
+      "spread_pick": null,
+      "spread_pocket_alignment": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "insufficient": 0
+      },
+      "cluster_score": 0.0,
+      "leaderboard_score": 0.0,
+      "reason": "Slate spread pocket state mix (hot/warm/cold/insufficient) for this game.",
+      "rank": 12
+    },
+    {
+      "game_id": "ncaam_401924034",
+      "matchup": "UNC Asheville @ TBD_HOME",
+      "spread_pick": null,
+      "spread_pocket_alignment": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "insufficient": 0
+      },
+      "cluster_score": 0.0,
+      "leaderboard_score": 0.0,
+      "reason": "Slate spread pocket state mix (hot/warm/cold/insufficient) for this game.",
+      "rank": 13
+    },
+    {
+      "game_id": "ncaam_401924768",
+      "matchup": "Fairfield @ Rider",
+      "spread_pick": "Rider",
+      "spread_pocket_alignment": {
+        "hot": 0,
+        "warm": 1,
+        "cold": 2,
+        "insufficient": 0
+      },
+      "cluster_score": 0.0,
+      "leaderboard_score": 0.0,
+      "reason": "Slate spread pocket state mix (hot/warm/cold/insufficient) for this game.",
+      "rank": 14
+    },
+    {
+      "game_id": "ncaam_401922527",
+      "matchup": "UIC @ Belmont",
+      "spread_pick": "Belmont",
+      "spread_pocket_alignment": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 3,
+        "insufficient": 0
+      },
+      "cluster_score": -1.5,
+      "leaderboard_score": -1.5,
+      "reason": "Slate spread pocket state mix (hot/warm/cold/insufficient) for this game.",
+      "rank": 15
+    }
+  ],
+  "strongest_total_cluster": [
+    {
+      "game_id": "ncaam_401921197",
+      "matchup": "Iona @ Siena",
+      "total_pick": "UNDER",
+      "total_pocket_alignment": {
+        "hot": 1,
+        "warm": 2,
+        "cold": 0,
+        "insufficient": 0
+      },
+      "cluster_score": 5.0,
+      "leaderboard_score": 5.0,
+      "reason": "Slate total pocket state mix (hot/warm/cold/insufficient) for this game.",
+      "rank": 1
+    },
+    {
+      "game_id": "ncaam_401922527",
+      "matchup": "UIC @ Belmont",
+      "total_pick": "OVER",
+      "total_pocket_alignment": {
+        "hot": 0,
+        "warm": 2,
+        "cold": 1,
+        "insufficient": 0
+      },
+      "cluster_score": 1.5,
+      "leaderboard_score": 1.5,
+      "reason": "Slate total pocket state mix (hot/warm/cold/insufficient) for this game.",
+      "rank": 2
+    },
+    {
+      "game_id": "ncaam_401924849",
+      "matchup": "Niagara @ Sacred Heart",
+      "total_pick": "UNDER",
+      "total_pocket_alignment": {
+        "hot": 0,
+        "warm": 2,
+        "cold": 1,
+        "insufficient": 0
+      },
+      "cluster_score": 1.5,
+      "leaderboard_score": 1.5,
+      "reason": "Slate total pocket state mix (hot/warm/cold/insufficient) for this game.",
+      "rank": 3
+    },
+    {
+      "game_id": "ncaam_401924865",
+      "matchup": "Saint Peter's @ Quinnipiac",
+      "total_pick": "OVER",
+      "total_pocket_alignment": {
+        "hot": 0,
+        "warm": 1,
+        "cold": 2,
+        "insufficient": 0
+      },
+      "cluster_score": 0.0,
+      "leaderboard_score": 0.0,
+      "reason": "Slate total pocket state mix (hot/warm/cold/insufficient) for this game.",
+      "rank": 4
+    },
+    {
+      "game_id": "ncaam_401924783",
+      "matchup": "Merrimack @ Manhattan",
+      "total_pick": "UNDER",
+      "total_pocket_alignment": {
+        "hot": 0,
+        "warm": 1,
+        "cold": 2,
+        "insufficient": 0
+      },
+      "cluster_score": 0.0,
+      "leaderboard_score": 0.0,
+      "reason": "Slate total pocket state mix (hot/warm/cold/insufficient) for this game.",
+      "rank": 5
+    },
+    {
+      "game_id": "ncaam_401920284",
+      "matchup": "Canisius @ TBD_HOME",
+      "total_pick": null,
+      "total_pocket_alignment": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "insufficient": 0
+      },
+      "cluster_score": 0.0,
+      "leaderboard_score": 0.0,
+      "reason": "Slate total pocket state mix (hot/warm/cold/insufficient) for this game.",
+      "rank": 6
+    },
+    {
+      "game_id": "ncaam_401924031",
+      "matchup": "Charleston So. @ Longwood",
+      "total_pick": null,
+      "total_pocket_alignment": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "insufficient": 0
+      },
+      "cluster_score": 0.0,
+      "leaderboard_score": 0.0,
+      "reason": "Slate total pocket state mix (hot/warm/cold/insufficient) for this game.",
+      "rank": 7
+    },
+    {
+      "game_id": "ncaam_401922526",
+      "matchup": "Drake @ Murray St.",
+      "total_pick": null,
+      "total_pocket_alignment": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "insufficient": 0
+      },
+      "cluster_score": 0.0,
+      "leaderboard_score": 0.0,
+      "reason": "Slate total pocket state mix (hot/warm/cold/insufficient) for this game.",
+      "rank": 8
+    },
+    {
+      "game_id": "ncaam_401924032",
+      "matchup": "Gardner-Webb @ Winthrop",
+      "total_pick": null,
+      "total_pocket_alignment": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "insufficient": 0
+      },
+      "cluster_score": 0.0,
+      "leaderboard_score": 0.0,
+      "reason": "Slate total pocket state mix (hot/warm/cold/insufficient) for this game.",
+      "rank": 9
+    },
+    {
+      "game_id": "ncaam_401927753",
+      "matchup": "North Texas @ Wichita St.",
+      "total_pick": null,
+      "total_pocket_alignment": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "insufficient": 0
+      },
+      "cluster_score": 0.0,
+      "leaderboard_score": 0.0,
+      "reason": "Slate total pocket state mix (hot/warm/cold/insufficient) for this game.",
+      "rank": 10
+    },
+    {
+      "game_id": "ncaam_401924033",
+      "matchup": "Presbyterian @ Radford",
+      "total_pick": null,
+      "total_pocket_alignment": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "insufficient": 0
+      },
+      "cluster_score": 0.0,
+      "leaderboard_score": 0.0,
+      "reason": "Slate total pocket state mix (hot/warm/cold/insufficient) for this game.",
+      "rank": 11
+    },
+    {
+      "game_id": "ncaam_401929294",
+      "matchup": "TBD_AWAY @ Utah St.",
+      "total_pick": null,
+      "total_pocket_alignment": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "insufficient": 0
+      },
+      "cluster_score": 0.0,
+      "leaderboard_score": 0.0,
+      "reason": "Slate total pocket state mix (hot/warm/cold/insufficient) for this game.",
+      "rank": 12
+    },
+    {
+      "game_id": "ncaam_401911711",
+      "matchup": "Tennessee St. @ Southern Ind.",
+      "total_pick": null,
+      "total_pocket_alignment": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "insufficient": 0
+      },
+      "cluster_score": 0.0,
+      "leaderboard_score": 0.0,
+      "reason": "Slate total pocket state mix (hot/warm/cold/insufficient) for this game.",
+      "rank": 13
+    },
+    {
+      "game_id": "ncaam_401924034",
+      "matchup": "UNC Asheville @ TBD_HOME",
+      "total_pick": null,
+      "total_pocket_alignment": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "insufficient": 0
+      },
+      "cluster_score": 0.0,
+      "leaderboard_score": 0.0,
+      "reason": "Slate total pocket state mix (hot/warm/cold/insufficient) for this game.",
+      "rank": 14
+    },
+    {
+      "game_id": "ncaam_401924768",
+      "matchup": "Fairfield @ Rider",
+      "total_pick": "UNDER",
+      "total_pocket_alignment": {
+        "hot": 0,
+        "warm": 1,
+        "cold": 2,
+        "insufficient": 0
+      },
+      "cluster_score": 0.0,
+      "leaderboard_score": 0.0,
+      "reason": "Slate total pocket state mix (hot/warm/cold/insufficient) for this game.",
+      "rank": 15
+    }
+  ],
+  "cold_cluster_warnings": [
+    {
+      "game_id": "ncaam_401922527",
+      "matchup": "UIC @ Belmont",
+      "spread_pocket_alignment": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 3,
+        "insufficient": 0
+      },
+      "total_pocket_alignment": {
+        "hot": 0,
+        "warm": 2,
+        "cold": 1,
+        "insufficient": 0
+      },
+      "warning_score": 15.0,
+      "leaderboard_score": 15.0,
+      "reason": "Higher warning_score = more spread-side cold/insufficient vs hot/warm on this slate.",
+      "rank": 1
+    },
+    {
+      "game_id": "ncaam_401924849",
+      "matchup": "Niagara @ Sacred Heart",
+      "spread_pocket_alignment": {
+        "hot": 0,
+        "warm": 1,
+        "cold": 2,
+        "insufficient": 0
+      },
+      "total_pocket_alignment": {
+        "hot": 0,
+        "warm": 2,
+        "cold": 1,
+        "insufficient": 0
+      },
+      "warning_score": 9.0,
+      "leaderboard_score": 9.0,
+      "reason": "Higher warning_score = more spread-side cold/insufficient vs hot/warm on this slate.",
+      "rank": 2
+    },
+    {
+      "game_id": "ncaam_401924783",
+      "matchup": "Merrimack @ Manhattan",
+      "spread_pocket_alignment": {
+        "hot": 0,
+        "warm": 1,
+        "cold": 2,
+        "insufficient": 0
+      },
+      "total_pocket_alignment": {
+        "hot": 0,
+        "warm": 1,
+        "cold": 2,
+        "insufficient": 0
+      },
+      "warning_score": 9.0,
+      "leaderboard_score": 9.0,
+      "reason": "Higher warning_score = more spread-side cold/insufficient vs hot/warm on this slate.",
+      "rank": 3
+    },
+    {
+      "game_id": "ncaam_401924768",
+      "matchup": "Fairfield @ Rider",
+      "spread_pocket_alignment": {
+        "hot": 0,
+        "warm": 1,
+        "cold": 2,
+        "insufficient": 0
+      },
+      "total_pocket_alignment": {
+        "hot": 0,
+        "warm": 1,
+        "cold": 2,
+        "insufficient": 0
+      },
+      "warning_score": 9.0,
+      "leaderboard_score": 9.0,
+      "reason": "Higher warning_score = more spread-side cold/insufficient vs hot/warm on this slate.",
+      "rank": 4
+    },
+    {
+      "game_id": "ncaam_401920284",
+      "matchup": "Canisius @ TBD_HOME",
+      "spread_pocket_alignment": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "insufficient": 0
+      },
+      "total_pocket_alignment": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "insufficient": 0
+      },
+      "warning_score": 0.0,
+      "leaderboard_score": 0.0,
+      "reason": "Higher warning_score = more spread-side cold/insufficient vs hot/warm on this slate.",
+      "rank": 5
+    },
+    {
+      "game_id": "ncaam_401924031",
+      "matchup": "Charleston So. @ Longwood",
+      "spread_pocket_alignment": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "insufficient": 0
+      },
+      "total_pocket_alignment": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "insufficient": 0
+      },
+      "warning_score": 0.0,
+      "leaderboard_score": 0.0,
+      "reason": "Higher warning_score = more spread-side cold/insufficient vs hot/warm on this slate.",
+      "rank": 6
+    },
+    {
+      "game_id": "ncaam_401922526",
+      "matchup": "Drake @ Murray St.",
+      "spread_pocket_alignment": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "insufficient": 0
+      },
+      "total_pocket_alignment": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "insufficient": 0
+      },
+      "warning_score": 0.0,
+      "leaderboard_score": 0.0,
+      "reason": "Higher warning_score = more spread-side cold/insufficient vs hot/warm on this slate.",
+      "rank": 7
+    },
+    {
+      "game_id": "ncaam_401924032",
+      "matchup": "Gardner-Webb @ Winthrop",
+      "spread_pocket_alignment": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "insufficient": 0
+      },
+      "total_pocket_alignment": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "insufficient": 0
+      },
+      "warning_score": 0.0,
+      "leaderboard_score": 0.0,
+      "reason": "Higher warning_score = more spread-side cold/insufficient vs hot/warm on this slate.",
+      "rank": 8
+    },
+    {
+      "game_id": "ncaam_401927753",
+      "matchup": "North Texas @ Wichita St.",
+      "spread_pocket_alignment": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "insufficient": 0
+      },
+      "total_pocket_alignment": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "insufficient": 0
+      },
+      "warning_score": 0.0,
+      "leaderboard_score": 0.0,
+      "reason": "Higher warning_score = more spread-side cold/insufficient vs hot/warm on this slate.",
+      "rank": 9
+    },
+    {
+      "game_id": "ncaam_401924033",
+      "matchup": "Presbyterian @ Radford",
+      "spread_pocket_alignment": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "insufficient": 0
+      },
+      "total_pocket_alignment": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "insufficient": 0
+      },
+      "warning_score": 0.0,
+      "leaderboard_score": 0.0,
+      "reason": "Higher warning_score = more spread-side cold/insufficient vs hot/warm on this slate.",
+      "rank": 10
+    },
+    {
+      "game_id": "ncaam_401929294",
+      "matchup": "TBD_AWAY @ Utah St.",
+      "spread_pocket_alignment": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "insufficient": 0
+      },
+      "total_pocket_alignment": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "insufficient": 0
+      },
+      "warning_score": 0.0,
+      "leaderboard_score": 0.0,
+      "reason": "Higher warning_score = more spread-side cold/insufficient vs hot/warm on this slate.",
+      "rank": 11
+    },
+    {
+      "game_id": "ncaam_401911711",
+      "matchup": "Tennessee St. @ Southern Ind.",
+      "spread_pocket_alignment": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "insufficient": 0
+      },
+      "total_pocket_alignment": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "insufficient": 0
+      },
+      "warning_score": 0.0,
+      "leaderboard_score": 0.0,
+      "reason": "Higher warning_score = more spread-side cold/insufficient vs hot/warm on this slate.",
+      "rank": 12
+    },
+    {
+      "game_id": "ncaam_401924034",
+      "matchup": "UNC Asheville @ TBD_HOME",
+      "spread_pocket_alignment": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "insufficient": 0
+      },
+      "total_pocket_alignment": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "insufficient": 0
+      },
+      "warning_score": 0.0,
+      "leaderboard_score": 0.0,
+      "reason": "Higher warning_score = more spread-side cold/insufficient vs hot/warm on this slate.",
+      "rank": 13
+    },
+    {
+      "game_id": "ncaam_401921197",
+      "matchup": "Iona @ Siena",
+      "spread_pocket_alignment": {
+        "hot": 0,
+        "warm": 3,
+        "cold": 0,
+        "insufficient": 0
+      },
+      "total_pocket_alignment": {
+        "hot": 1,
+        "warm": 2,
+        "cold": 0,
+        "insufficient": 0
+      },
+      "warning_score": -3.0,
+      "leaderboard_score": -3.0,
+      "reason": "Higher warning_score = more spread-side cold/insufficient vs hot/warm on this slate.",
+      "rank": 14
+    },
+    {
+      "game_id": "ncaam_401924865",
+      "matchup": "Saint Peter's @ Quinnipiac",
+      "spread_pocket_alignment": {
+        "hot": 0,
+        "warm": 3,
+        "cold": 0,
+        "insufficient": 0
+      },
+      "total_pocket_alignment": {
+        "hot": 0,
+        "warm": 1,
+        "cold": 2,
+        "insufficient": 0
+      },
+      "warning_score": -3.0,
+      "leaderboard_score": -3.0,
+      "reason": "Higher warning_score = more spread-side cold/insufficient vs hot/warm on this slate.",
+      "rank": 15
+    }
+  ],
+  "pass_candidates": [
+    {
+      "game_id": "ncaam_401922527",
+      "matchup": "UIC @ Belmont",
+      "spread_pick": "Belmont",
+      "total_pick": "OVER",
+      "spread_cluster_score": -1.5,
+      "best_pair_spread_roi": -0.0281,
+      "spread_pocket_alignment": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 3,
+        "insufficient": 0
+      },
+      "leaderboard_score": 1.4719,
+      "reason": "Weak spread cluster and no positive historical best-pair spread pocket (or missing pair).",
+      "rank": 1
+    },
+    {
+      "game_id": "ncaam_401924849",
+      "matchup": "Niagara @ Sacred Heart",
+      "spread_pick": "Niagara",
+      "total_pick": "UNDER",
+      "spread_cluster_score": 0.0,
+      "best_pair_spread_roi": -0.0281,
+      "spread_pocket_alignment": {
+        "hot": 0,
+        "warm": 1,
+        "cold": 2,
+        "insufficient": 0
+      },
+      "leaderboard_score": -0.0281,
+      "reason": "Weak spread cluster and no positive historical best-pair spread pocket (or missing pair).",
+      "rank": 2
+    },
+    {
+      "game_id": "ncaam_401924783",
+      "matchup": "Merrimack @ Manhattan",
+      "spread_pick": "Manhattan",
+      "total_pick": "UNDER",
+      "spread_cluster_score": 0.0,
+      "best_pair_spread_roi": -0.0281,
+      "spread_pocket_alignment": {
+        "hot": 0,
+        "warm": 1,
+        "cold": 2,
+        "insufficient": 0
+      },
+      "leaderboard_score": -0.0281,
+      "reason": "Weak spread cluster and no positive historical best-pair spread pocket (or missing pair).",
+      "rank": 3
+    },
+    {
+      "game_id": "ncaam_401924768",
+      "matchup": "Fairfield @ Rider",
+      "spread_pick": "Rider",
+      "total_pick": "UNDER",
+      "spread_cluster_score": 0.0,
+      "best_pair_spread_roi": -0.0281,
+      "spread_pocket_alignment": {
+        "hot": 0,
+        "warm": 1,
+        "cold": 2,
+        "insufficient": 0
+      },
+      "leaderboard_score": -0.0281,
+      "reason": "Weak spread cluster and no positive historical best-pair spread pocket (or missing pair).",
+      "rank": 4
+    },
+    {
+      "game_id": "ncaam_401920284",
+      "matchup": "Canisius @ TBD_HOME",
+      "spread_pick": null,
+      "total_pick": null,
+      "spread_cluster_score": 0.0,
+      "best_pair_spread_roi": null,
+      "spread_pocket_alignment": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "insufficient": 0
+      },
+      "leaderboard_score": -1.0,
+      "reason": "Weak spread cluster and no positive historical best-pair spread pocket (or missing pair).",
+      "rank": 5
+    },
+    {
+      "game_id": "ncaam_401924031",
+      "matchup": "Charleston So. @ Longwood",
+      "spread_pick": null,
+      "total_pick": null,
+      "spread_cluster_score": 0.0,
+      "best_pair_spread_roi": null,
+      "spread_pocket_alignment": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "insufficient": 0
+      },
+      "leaderboard_score": -1.0,
+      "reason": "Weak spread cluster and no positive historical best-pair spread pocket (or missing pair).",
+      "rank": 6
+    },
+    {
+      "game_id": "ncaam_401922526",
+      "matchup": "Drake @ Murray St.",
+      "spread_pick": null,
+      "total_pick": null,
+      "spread_cluster_score": 0.0,
+      "best_pair_spread_roi": null,
+      "spread_pocket_alignment": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "insufficient": 0
+      },
+      "leaderboard_score": -1.0,
+      "reason": "Weak spread cluster and no positive historical best-pair spread pocket (or missing pair).",
+      "rank": 7
+    },
+    {
+      "game_id": "ncaam_401924032",
+      "matchup": "Gardner-Webb @ Winthrop",
+      "spread_pick": null,
+      "total_pick": null,
+      "spread_cluster_score": 0.0,
+      "best_pair_spread_roi": null,
+      "spread_pocket_alignment": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "insufficient": 0
+      },
+      "leaderboard_score": -1.0,
+      "reason": "Weak spread cluster and no positive historical best-pair spread pocket (or missing pair).",
+      "rank": 8
+    },
+    {
+      "game_id": "ncaam_401927753",
+      "matchup": "North Texas @ Wichita St.",
+      "spread_pick": null,
+      "total_pick": null,
+      "spread_cluster_score": 0.0,
+      "best_pair_spread_roi": null,
+      "spread_pocket_alignment": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "insufficient": 0
+      },
+      "leaderboard_score": -1.0,
+      "reason": "Weak spread cluster and no positive historical best-pair spread pocket (or missing pair).",
+      "rank": 9
+    },
+    {
+      "game_id": "ncaam_401924033",
+      "matchup": "Presbyterian @ Radford",
+      "spread_pick": null,
+      "total_pick": null,
+      "spread_cluster_score": 0.0,
+      "best_pair_spread_roi": null,
+      "spread_pocket_alignment": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "insufficient": 0
+      },
+      "leaderboard_score": -1.0,
+      "reason": "Weak spread cluster and no positive historical best-pair spread pocket (or missing pair).",
+      "rank": 10
+    },
+    {
+      "game_id": "ncaam_401929294",
+      "matchup": "TBD_AWAY @ Utah St.",
+      "spread_pick": null,
+      "total_pick": null,
+      "spread_cluster_score": 0.0,
+      "best_pair_spread_roi": null,
+      "spread_pocket_alignment": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "insufficient": 0
+      },
+      "leaderboard_score": -1.0,
+      "reason": "Weak spread cluster and no positive historical best-pair spread pocket (or missing pair).",
+      "rank": 11
+    },
+    {
+      "game_id": "ncaam_401911711",
+      "matchup": "Tennessee St. @ Southern Ind.",
+      "spread_pick": null,
+      "total_pick": null,
+      "spread_cluster_score": 0.0,
+      "best_pair_spread_roi": null,
+      "spread_pocket_alignment": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "insufficient": 0
+      },
+      "leaderboard_score": -1.0,
+      "reason": "Weak spread cluster and no positive historical best-pair spread pocket (or missing pair).",
+      "rank": 12
+    },
+    {
+      "game_id": "ncaam_401924034",
+      "matchup": "UNC Asheville @ TBD_HOME",
+      "spread_pick": null,
+      "total_pick": null,
+      "spread_cluster_score": 0.0,
+      "best_pair_spread_roi": null,
+      "spread_pocket_alignment": {
+        "hot": 0,
+        "warm": 0,
+        "cold": 0,
+        "insufficient": 0
+      },
+      "leaderboard_score": -1.0,
+      "reason": "Weak spread cluster and no positive historical best-pair spread pocket (or missing pair).",
+      "rank": 13
+    }
+  ]
+}
